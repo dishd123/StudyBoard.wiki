@@ -9,7 +9,7 @@ StudyBoard is the website of our group's startup idea: a computer vision and mac
 | YouTube video | VIDEO-LINK-PENDING |
 | Repository | https://github.com/dishd123/CS651-Project-1-Part2 |
 | Course | CS651 Web Systems, CSU East Bay, Fall 2026 |
-| Group | Huda Joad (Part 1, the website), Disha Deshmukh (Part 2 and Part 3), Venkatesh Katta, Ndeye Traore |
+| Group | Disha Deshmukh, Huda Joad, Venkatesh Katta, Ndeye Traore |
 
 The server runs in an AWS Academy Learner Lab. The lab stops the server whenever no lab session is open (a session lasts 4 hours), so the site loads only while a session is running. The screenshots on these pages and the video show it running. The site is plain HTTP: type `http://` in front of the address, and if Chrome says the connection is not secure, choose Continue to site.
 

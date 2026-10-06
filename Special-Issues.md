@@ -2,7 +2,7 @@
 
 The answers as a PDF: [Special-Issues.pdf](https://github.com/dishd123/CS651-Project-1-Part2/blob/main/docs/Special-Issues.pdf). This page has the same answers, with the screenshots at full size.
 
-CS651 Web Systems, CSU East Bay, Fall 2026. Project 1 Part 2. Group: Huda Joad (Part 1), Disha Deshmukh (Part 2 and Part 3), Venkatesh Katta, Ndeye Traore. I, Disha Deshmukh, ran the experiments below on 2026-10-04, on the server `project1-part2-web` (`i-0562b509c23f0dfce`, t4g.small, Amazon Linux 2023) in our AWS Academy Learner Lab account, region us-east-1.
+CS651 Web Systems, CSU East Bay, Fall 2026. Project 1 Part 2. Group: Disha Deshmukh, Huda Joad, Venkatesh Katta, Ndeye Traore. I, Disha Deshmukh, ran the experiments below on 2026-10-04, on the server `project1-part2-web` (`i-0562b509c23f0dfce`, t4g.small, Amazon Linux 2023) in our AWS Academy Learner Lab account, region us-east-1.
 
 Times from the EC2 console are Pacific Daylight Time (PDT). Times printed on the server are UTC, which is PDT plus 7 hours.
 
@@ -283,7 +283,7 @@ The site at the public DNS name that now matches the Elastic IP:
 
 [[/images/p2-22-si2-site-public-dns.png|alt=StudyBoard at http://ec2-23-21-105-57.compute-1.amazonaws.com/]]
 
-The domain `studyboard.tech` was registered at .TECH Domains (get.tech), free for the first year; it expires on Oct 4, 2027 and then renews at $29.99 a year. In its DNS settings there is one A record, host `@`, value `23.21.105.57`, TTL Auto, and no AAAA (IPv6) record:
+I registered the domain `studyboard.tech` at .TECH Domains (get.tech), free for the first year; it expires on Oct 4, 2027 and then renews at $29.99 a year. In its DNS settings there is one A record, host `@`, value `23.21.105.57`, TTL Auto, and no AAAA (IPv6) record:
 
 [[/images/p2-23-si2-tech-dns-record.png|alt=get.tech DNS records for studyboard.tech: A record @ to 23.21.105.57]]
 

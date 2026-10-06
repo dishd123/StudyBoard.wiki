@@ -25,7 +25,7 @@ I stored the image in Amazon ECR instead of Docker Hub:
 
 ## The Docker files
 
-The `Dockerfile` and `httpd.conf` in `DockerContainer/` came with the Part 1 site (Huda Joad), and I used them unchanged. For Part 2 I built the image from them, tested it on the laptop, pushed it to Amazon ECR and deployed it on EC2, as the steps below show.
+The `Dockerfile` and `httpd.conf` are in `DockerContainer/`. For Part 2 I built the image from them, tested it on the laptop, pushed it to Amazon ECR and deployed it on EC2, as the steps below show.
 
 ### Dockerfile
 
