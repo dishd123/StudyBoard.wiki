@@ -1,6 +1,6 @@
 # YouTube Link
 
-Video: VIDEO-LINK-PENDING
+Video: https://youtu.be/u4GmtcjTVLQ
 
 The video shows the creation of the Docker image, its push to Amazon ECR, the deployment on the EC2 server, and the site running at `http://studyboard.tech/` with the URL visible. It goes through every page and discusses the CSS styling, the Bootstrap menu, and the JavaScript and React interactions.
 

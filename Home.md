@@ -6,7 +6,7 @@ StudyBoard is the website of our group's startup idea: a computer vision and mac
 | --- | --- |
 | Live site | http://studyboard.tech/ |
 | Backup address | http://23.21.105.57/ (the server's Elastic IP) |
-| YouTube video | VIDEO-LINK-PENDING |
+| YouTube video | https://youtu.be/u4GmtcjTVLQ |
 | Repository | https://github.com/dishd123/CS651-Project-1-Part2 |
 | Course | CS651 Web Systems, CSU East Bay, Fall 2026 |
 | Group | Disha Deshmukh, Huda Joad, Venkatesh Katta, Ndeye Traore |
