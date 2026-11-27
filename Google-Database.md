@@ -152,6 +152,3 @@ tokens, private emails, or full question content from testers.
 - [`firestore.rules`](https://github.com/dishd123/StudyBoard/blob/main/firestore.rules)
 - [`firestore.indexes.json`](https://github.com/dishd123/StudyBoard/blob/main/firestore.indexes.json)
 - [`firebaseAdmin.js`](https://github.com/dishd123/StudyBoard/blob/main/backend/services/firebaseAdmin.js)
-
-Close issue #31 with a link to this page after the final schema evidence is
-attached.
