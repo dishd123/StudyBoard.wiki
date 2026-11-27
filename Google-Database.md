@@ -2,8 +2,7 @@
 
 Issue #31 contains the schema contract. This page summarizes the implemented
 Firestore structure and operations. The database is the `(default)` database
-in Firestore Native mode, Standard edition. Add the configured location from
-the Firebase console: `[location from Section 3.7]`.
+in Firestore Native mode, Standard edition.
 
 The Cloud Run runtime identity is `studyboard-run`, with the
 `roles/datastore.user` role for database access.
@@ -143,8 +142,6 @@ The local screenshot set contains the data structure and before/after captures:
 ![After deleting a session](images/db-remove-after.png)
 
 The screenshot set also includes `db-thumbnail.png` and `thumbnail-code.png`.
-Confirm the database location from Section 3.7 and add a console setup capture if
-the assignment reviewer needs visual setup evidence.
 
 Redact project credentials and any real user data. Never include API keys,
 tokens, private emails, or full question content from testers.
