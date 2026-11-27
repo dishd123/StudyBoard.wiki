@@ -1,34 +1,16 @@
 # Google Database
 
-## 1. Database choice and deployment
+Issue #31 contains the schema contract. This page summarizes the implemented
+Firestore structure and operations. The database is the `(default)` database
+in Firestore Native mode, Standard edition. Add the configured location from
+the Firebase console: `[location from Section 3.7]`.
 
-StudyBoard uses **Cloud Firestore in Native mode**. The backend uses the
-Firebase Admin SDK and stores data in the Google Cloud project configured by
-`GOOGLE_CLOUD_PROJECT`. The application does not require a Cloud Storage bucket:
-the revised scope stores one bounded processed photo inside the session and
-does not store raw audio.
+The Cloud Run runtime identity is `studyboard-run`, with the
+`roles/datastore.user` role for database access.
 
-The deployed architecture has one Express service on Cloud Run. The browser
-calls authenticated `/api` routes; the backend performs Firestore reads and
-writes with the Admin SDK.
+## Security and ownership
 
-> **Disha action required — live project confirmation**
->
-> Confirm the actual project and database from the project-owner account. Add
-> the output or a redacted screenshot here. Do not include credentials, tokens,
-> secret values, email addresses, or private student material.
->
-> ```bash
-> gcloud firestore databases list \
->   --project gen-lang-client-0800605818
-> ```
->
-> Confirm that a Firestore Native database exists, normally `(default)`, and
-> record the verification date: `TODO — Disha: YYYY-MM-DD`.
-
-## 2. Security and ownership
-
-All persisted paths are beneath the authenticated user's UID:
+The data tree is:
 
 ```text
 users/{uid}/sessions/{sessionId}
@@ -36,226 +18,143 @@ users/{uid}/sessions/{sessionId}/cards/{cardId}
 users/{uid}/sessions/{sessionId}/questions/{questionId}
 ```
 
-The UID is obtained from a verified Firebase ID token by backend authentication
-middleware. It is not accepted from a browser body, URL owner field, or agent
-argument. `sessionStore.js` constructs every Firestore path from that verified
-UID and the requested session/card IDs.
+The browser calls authenticated `/api` endpoints. Express verifies the Firebase
+ID token and obtains `uid` from that verified request context. The backend
+Firebase Admin SDK builds every Firestore path under that UID. Firestore rules
+deny direct browser reads and writes; the Admin SDK bypasses those rules, so
+backend ownership checks are still required.
 
-Browser clients do not directly read or write Firestore. [`firestore.rules`](../firestore.rules)
-denies reads and writes at every document depth. The backend Admin SDK performs
-persistence, so backend ownership checks remain necessary because Admin SDK
-calls bypass client security rules.
+There are no separate `courses`, `runs`, `boards`, `recordings`, or
+`tutor-history` collections. `course` is a free-text field on a session. The
+photo and audio processing results are stored on that session; raw audio and
+full-size source images are not persisted.
 
-The server also validates path IDs and rejects values that could introduce a
-path separator. A session read is performed before operations on its cards or
-questions, and recursive deletion removes nested documents with the session.
+## Documents and fields
 
-## 3. Stored data structure
+### Session
 
-### Session document
+Path: `users/{uid}/sessions/{sessionId}`.
 
-Path:
-
-```text
-users/{uid}/sessions/{sessionId}
-```
-
-The session stores:
-
-| Field | Meaning |
+| Field | Stored value |
 | --- | --- |
-| `title` | User-visible session title. |
-| `course` | Course string used by the course filter; defaults to `General`. |
+| `title`, `course` | Session title and free-text course. |
 | `status` | `draft`, `ready`, or `failed`. |
-| `errorMessage` | Safe build error or null. |
-| `needsRebuild` | Whether replacement input made an earlier build stale. |
-| `photo` | One processed photo map or null. |
-| `audio` | One processed runtime recording map or null. |
-| `summary` | Generated study-set summary or null. |
-| `notes` | Generated aligned note maps or null. |
-| `cardCount` | Number of saved card documents. |
-| `builtAt` | Firestore Timestamp for the successful build or null. |
-| `createdAt` | Firestore Timestamp set by the server. |
-| `updatedAt` | Firestore Timestamp set by the server. |
-| `pickerSessionId` | Temporary server-only Google Photos state; never returned to the browser. |
+| `errorMessage`, `needsRebuild` | Safe build error and whether changed input requires a rebuild. |
+| `photo` | `null` or one photo result (below). |
+| `audio` | `null` or one processed recording result (below). |
+| `summary`, `notes` | Generated summary and aligned notes; initially `null`. |
+| `cardCount` | Count of saved cards; initially `0`. |
+| `builtAt`, `createdAt`, `updatedAt` | Firestore server timestamps or `null` where not yet applicable. |
+| `pickerSessionId` | Temporary Google Photos Picker ID, server-only; never returned to the browser. |
 
-The photo map contains `thumbnail` and `icon` as Firestore Bytes with adjacent
-`thumbnailType` and `iconType` MIME fields, plus `title`, `steps`, `unreadable`,
-and `importedAt`. Each step is `{ number, text }`.
+The `photo` map contains bounded `thumbnail` and `icon` Firestore bytes with
+their MIME types, a title, ordered `steps` (`number` and `text`), `unreadable`
+text, and `importedAt`. The full source image, access token, download URL, and
+image archive are not stored.
 
-The audio map contains `transcript`, tagged `points`, `durationSeconds`, and
-`recordedAt`. Audio bytes are never persisted.
+The `audio` map contains the transcript, tagged `points` (`kind` and `text`),
+duration in seconds, and `recordedAt`. The raw recording, browser Blob, base64
+audio, and playback URL are not stored.
 
-Generated notes use `stepNumber`, `boardText`, `explanation`, and `correction`.
-Generated cards are separate documents rather than an array inside the session.
+Each embedded note contains `stepNumber`, original `boardText`, `explanation`,
+and `correction`. Agent-only alignment data is not persisted.
 
-### Card documents
+### Cards
 
-Path:
-
-```text
-users/{uid}/sessions/{sessionId}/cards/{cardId}
-```
-
-Each card stores:
+Path: `users/{uid}/sessions/{sessionId}/cards/{cardId}`.
 
 | Field | Meaning |
 | --- | --- |
-| `question` | Generated review question. |
-| `answer` | Material-grounded answer. |
+| `question`, `answer` | Flashcard prompt and answer grounded in the saved material. |
 | `stepNumber` | Source photo step. |
-| `known` | Review state; new/rebuilt cards start false. |
-| `createdAt` | Firestore Timestamp. |
+| `known` | Whether the student marked the card known. |
+| `createdAt` | Server timestamp. |
 
-The API adds the document ID as `id`. Rebuild replaces old cards atomically,
-resets their known state, and updates the session's `cardCount`.
+The API adds the document ID as `id`. A rebuild replaces the generated cards and
+resets their `known` values.
 
-### Question documents
+### Tutor questions
 
-Path:
-
-```text
-users/{uid}/sessions/{sessionId}/questions/{questionId}
-```
-
-Each typed tutor question stores:
+Path: `users/{uid}/sessions/{sessionId}/questions/{questionId}`.
 
 | Field | Meaning |
 | --- | --- |
-| `question` | User's typed question. |
-| `answer` | Parsed tutor answer. |
-| `stepsUsed` | Validated source step numbers; empty for uncovered material. |
-| `covered` | Whether the saved material covered the answer. |
-| `askedAt` | Firestore Timestamp. |
+| `question`, `answer` | Typed question and tutor response. |
+| `stepsUsed` | Validated source steps, or an empty array when uncovered. |
+| `covered` | Whether the saved material supports the answer. |
+| `askedAt` | Server timestamp. |
 
-There is no separate tutor-history collection. The latest 20 questions are
-returned from this subcollection.
+The application returns the most recent 20 questions. There is no separate
+tutor-history collection.
 
-## 4. Database operations
+## Writes and queries
 
-### Add
+| Application action | Firestore operation |
+| --- | --- |
+| Create a session | Create a session document with draft defaults and server timestamps. |
+| Rename/change course | Update only supplied fields and `updatedAt`. |
+| Import/replace photo or audio | Update the corresponding session map; preserve the other input and mark existing notes as needing a rebuild. |
+| Build/rebuild | Replace generated fields and cards atomically; set ready state and build timestamp. |
+| Mark known/learning | Update a card's `known` field. |
+| Delete a card | Batch-delete the card and decrement `cardCount`. |
+| Ask the tutor | Add a question document to the session's `questions` subcollection. |
+| Delete a session | Recursively delete the session and its cards and questions. |
 
-Creating a session writes a draft document with server-controlled timestamps
-and empty/null input and build fields. Saving a processed photo or runtime
-recording updates the same session. The application stores only the processed
-photo/audio result; raw media is temporary.
+Queries used by the app:
 
-### Update
+- Sessions: `createdAt` descending.
+- Sessions in one course: equality on `course`, then `createdAt` descending.
+- Cards: all cards in a session, or `known == false`; sort by `stepNumber`.
+- Tutor history: `askedAt` descending, limited to 20.
 
-The API can update the session title or course. Replacing a photo or recording
-returns the session to `draft` and sets `needsRebuild` when earlier notes exist.
-Successful builds write summary/notes, replace cards, update `cardCount`, set
-`ready`, set `builtAt`, clear errors, and clear `needsRebuild`.
+`firestore.indexes.json` declares the composite sessions index on `course`
+ascending and `createdAt` descending. Card sorting happens in application code,
+so the unknown-card filter does not require another composite index.
 
-Marking a card known updates only that card's `known` field. Asking a typed
-tutor question adds one question document.
+## Evidence to attach
 
-### Remove
+Issue #92 asks for screenshots of database setup, structure, and data changes.
+The local screenshot set contains the data structure and before/after captures:
 
-Deleting a card and decrementing `cardCount` occur in one batch. Deleting a
-session uses Admin SDK recursive deletion because deleting only a parent
-document does not remove its subcollections. Nested cards and questions are
-therefore removed with the session.
+### Stored documents
 
-> **Disha action required — live add/update/remove evidence**
->
-> Add redacted screenshots or a short dated evidence record showing:
->
-> 1. A session before and after creation.
-> 2. A title/course update.
-> 3. A built session with cards.
-> 4. A card `known` update.
-> 5. A card deletion and changed `cardCount`.
-> 6. A saved typed question.
-> 7. Session deletion with nested cards/questions removed.
->
-> Evidence date: `TODO — Disha: YYYY-MM-DD`.
+![Firestore session document](images/firestore-session.png)
 
-## 5. Queries and indexes
+![Firestore cards subcollection](images/firestore-cards.png)
 
-### Sessions by course and creation time
+![Firestore questions subcollection](images/firestore-questions.png)
 
-The session list uses newest-first creation time. A course-filtered list adds an
-equality filter:
+### Adding a session
 
-```text
-where course == selectedCourse
-orderBy createdAt descending
-```
+![Before adding a session](images/db-add-before.png)
 
-The required composite index is in [`firestore.indexes.json`](../firestore.indexes.json):
+![After adding a session](images/db-add-after.png)
 
-```text
-course ascending + createdAt descending
-```
+### Updating a session
 
-### Unknown cards
+![Before updating a session](images/db-update-before.png)
 
-The unknown-card view queries the current session's cards with:
+![After updating a session](images/db-update-after.png)
 
-```text
-where known == false
-```
+### Deleting a session
 
-The backend sorts the returned cards by `stepNumber` in application code, so
-this filter does not require another composite index.
+![Before deleting a session](images/db-remove-before.png)
 
-### Recent tutor questions
+![After deleting a session](images/db-remove-after.png)
 
-The history view queries:
+The screenshot set also includes `db-thumbnail.png` and `thumbnail-code.png`.
+Confirm the database location from Section 3.7 and add a console setup capture if
+the assignment reviewer needs visual setup evidence.
 
-```text
-orderBy askedAt descending
-limit 20
-```
+Redact project credentials and any real user data. Never include API keys,
+tokens, private emails, or full question content from testers.
 
-The limit applies to the returned history window, not to the number of stored
-question documents.
+## Source
 
-> **Disha action required — query evidence**
->
-> Add redacted evidence for the course query, unknown-card query, and recent
-> question query. Include the verification date and indicate whether each
-> screenshot is from the Firestore Console, Cloud Logging, or the application.
->
-> Evidence date/source: `TODO — Disha: YYYY-MM-DD / source`.
+- [`sessionStore.js`](https://github.com/dishd123/StudyBoard/blob/main/backend/services/sessionStore.js)
+- [`firestore.rules`](https://github.com/dishd123/StudyBoard/blob/main/firestore.rules)
+- [`firestore.indexes.json`](https://github.com/dishd123/StudyBoard/blob/main/firestore.indexes.json)
+- [`firebaseAdmin.js`](https://github.com/dishd123/StudyBoard/blob/main/backend/services/firebaseAdmin.js)
 
-## 6. Timestamp and image representation
-
-Firestore stores timestamps at rest as Firestore Timestamp values. The API
-serializes them as ISO 8601 UTC strings. This applies to session, photo, audio,
-card, and question timestamps.
-
-Images are stored as Firestore Bytes with `thumbnailType` or `iconType`. The
-backend converts them to browser data URLs in API responses. Raw Bytes and the
-server-only `pickerSessionId` are not returned to the browser.
-
-## 7. Evidence and limitations
-
-The repository source establishes the schema, ownership checks, rules, index,
-and persistence operations. Source inspection alone does not prove that the
-deployed project has a database, that a Cloud Run runtime identity has the
-required permissions, or that a live operation succeeded.
-
-> **Disha action required — deployment/access evidence**
->
-> Complete this section with:
->
-> - Firestore Native database existence and database ID.
-> - Cloud Run service name and region.
-> - Confirmation that the runtime service account can access Firestore.
-> - Redacted screenshots for the required operations and queries.
-> - Dates for all live evidence.
->
-> Do not include secret values, access tokens, private keys, or unredacted
-> personal data.
-
-## 8. Source references
-
-- [`docs/firestore-schema.md`](firestore-schema.md) — revised schema contract.
-- [`backend/services/sessionStore.js`](../backend/services/sessionStore.js) — Firestore paths, persistence, conversions, and queries.
-- [`backend/services/firebaseAdmin.js`](../backend/services/firebaseAdmin.js) — Admin SDK and Firestore connection.
-- [`backend/routes/sessions.js`](../backend/routes/sessions.js) — session/card HTTP routes.
-- [`backend/routes/agents.js`](../backend/routes/agents.js) — typed tutor-question routes.
-- [`firestore.rules`](../firestore.rules) — direct-client deny policy.
-- [`firestore.indexes.json`](../firestore.indexes.json) — course/createdAt composite index.
+Close issue #31 with a link to this page after the final schema evidence is
+attached.

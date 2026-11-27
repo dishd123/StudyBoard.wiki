@@ -1,8 +1,11 @@
-CS651 Project 1 Part 2
+## Project
 
-- [[Home]]
-- [[Docker Creation]]
-- [[Special Issues]]
-- [[YouTube Link]]
-
-Live site: http://studyboard.tech/
+- [[Intro]]
+- [[Description]]
+- [[Demonstration of Application working]]
+- [[Google Database]]
+- [[Code Styling and Comments]]
+- [[Code]]
+- [[Presentation (pdf) + YouTube Video]]
+- [[Analytics+Logging]]
+- [[proposal]]
