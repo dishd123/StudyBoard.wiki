@@ -1,312 +1,135 @@
-# Application Demonstration
+# Demonstration of Application working
 
-# Part A — Complete application walkthrough
+StudyBoard's SocialNetwork X source is Google Photos, accessed through the
+Google Photos Picker API, an approved source for the course project. Users can
+also upload a photo from a phone or computer, which
+is the main path for friends and family.
 
-## 1. Application overview
+Cloud Vision is not used. Following the instructor's feedback of November 4,
+Gemini reads the handwriting directly.
 
-StudyBoard turns a whiteboard photograph and a spoken explanation into study
-material. A student creates a session, adds a board photo, records an
-explanation, generates notes and flashcards, and asks a tutor questions grounded
-in that session's saved material.
+## Sign in and create a session
 
-This walkthrough uses a Canny edge-detection board with five steps. The
-screenshots show real demonstration and compatibility-test sessions; generated
-wording and card counts may vary between builds.
+Sign in with email/password or Google. From the dashboard, enter a session
+title and course, then create a study session.
 
-## 2. Authentication and dashboard
+![Email account sign-in](images/email-account.png)
 
-1. Open **Sign in** and use an existing email/password account or **Continue
-   with Google**. Google sign-in opens a separate authentication window.
-2. On the dashboard, enter a **Title** and **Course**, then select **New study
-   session**. The new session opens with **Material**, **Notes**, and **Study**
-   tabs. The dashboard can be used to reopen a saved session.
+The available capture shows the email account sign-in. There are no separate
+dashboard or new-session form screenshots in the supplied capture set.
 
-![Sign-in page with Google and email options](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/01-sign-in.png)
+## Add a board photo
 
-*The sign-in page, with no credentials entered.*
+Choose **Upload a photo** to select a device image. For Google Photos, start a
+Picker session, select one photo in Google Photos, return to StudyBoard, and
+import the selected item. The application stores a bounded preview and the
+recognized steps; Gemini reads the larger processing copy.
 
-![Session title, course and creation button](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/02-session-form.png)
+![Upload a photo from a device](images/photo-upload.png)
 
-*Creating the demonstration session.*
+![Import a photo from Google Photos](images/photo-import.png)
 
-## 3. Import study material
+The local screenshot set also includes a before/after pair for adding a new
+photo:
 
-The board below is the source image used in the demonstration. Its second step
-reads **σ = 1.4**; the recording will provide a different value as a spoken
-correction.
+![Before adding the new photo](images/new-photo-before.png)
 
-![Canny edge-detection demonstration board](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/00-canny-board-material.png)
+![After adding the new photo](images/new-photo-after.png)
 
-*The original five-step board.*
+## Record an explanation
 
-### Upload from a device
+Start a browser microphone recording, stop it manually or at the three-minute
+limit, and play it back. **Re-record** replaces the take. **Use this recording**
+submits it for processing; the saved result includes a transcript and
+explanation/correction/emphasis points.
 
-1. In **Material**, select **Upload a photo** and choose the board image.
-2. Wait for processing. The preview shows the board and the recognized steps.
+![Recording](images/recording.png)
 
-![Device-uploaded Canny board and five recognized steps](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/04-board-preview.png)
+![Saved recording result](images/recording-result.png)
 
-*The processed device upload, including the original value in step 2.*
+## Build and review notes
 
-### Import from Google Photos
+Choose **Make notes and flashcards**. The server validates the material, runs
+the notes agent and then the cards agent, and saves the result. In this example,
+the board says `σ = 1.4`; the spoken explanation corrects it to `2`. Notes keep
+the written value and show the spoken correction separately.
 
-For a Google sign-in, expand **Or import from Google Photos**, select **Choose a
-photo in Google Photos**, and authorize Photos access when prompted. Open the
-Picker, choose the image, return to StudyBoard, and select **Import my picked
-photo**. Wait for the processed board preview.
+![Notes result from the live application](images/notes-tab.png)
 
-The Edge and Safari compatibility reports record successful Google Photos
-imports. No screenshot of the Picker is included; the image above documents a
-**device upload**. During
-the earlier Chrome pass, Google Photos authorization was blocked for the test
-account; its cancellation and retry behavior is described below.
+![Sigma correction example](images/sigma-notes.png)
 
-## 4. Record a spoken explanation
+## Study and ask the tutor
 
-1. Select **Start recording** and allow microphone access. The recorder shows an
-   elapsed timer and is configured to stop after three minutes.
-2. Explain the board aloud. For this example, say: “Sigma should be 2, not 1.4
-   as written on the board.”
-3. Select **Stop recording**. Play the take back if desired, or choose
-   **Re-record** to make a replacement. Select **Use this recording** to process
-   and save it.
-4. The saved material displays a transcript and spoken points such as
-   **Explanation** and **Correction**; emphasis can also be tagged when present.
+In **Study**, flip cards, navigate, mark cards **Got it** or **Still learning**,
+and filter to cards not yet known. A typed tutor question is answered from the
+current session's saved material. The tutor shows source steps for covered
+answers and indicates when the material does not cover a question.
 
-![Recorder while capturing an explanation](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/05-recording.png)
+![Covered tutor question](images/tutor-covered.png)
 
-*The active recording indicator and timer.*
+![Tutor question not covered by the saved material](images/tutor-not-covered.png)
 
-![Completed recording with playback and re-record controls](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/05b-recording-playback.png)
+> **Verification note:** The observed covered-question screenshot showed the
+> answer text citing step 2 while the interface also showed “Not covered by your
+> material.” Capture the final, consistent result after this discrepancy is
+> resolved; do not present the old screenshot as proof of correct coverage.
 
-*The completed take before it is submitted. Audible playback was separately
-confirmed in the Edge and Safari tests.*
+## Replace material, rebuild, and retry
 
-![Saved transcript and tagged spoken points](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/06-transcript.png)
+Replacing a photo or recording marks an existing study set as needing a rebuild.
+A successful rebuild replaces the cards and resets their known state. Errors
+show a plain message and a retry action.
 
-*The processed explanation, including a correction point.*
+![Audio result after replacing the recording](images/new-audio-after.png)
 
-## 5. Generate notes and flashcards
+![Error message with a retry option](images/error-try-again.png)
 
-When the board and recording are ready, select **Make notes and flashcards**.
-The interface shows build progress and opens the generated **Notes** view when
-the build succeeds. The **Study** tab contains the resulting flashcards and tutor.
+![Google Photos selection must be finished before import](images/fallback-finish-picking.png)
 
-![The enabled Make notes and flashcards button](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/07-build-ready.png)
+![Unsupported photo fallback](images/fallback-not-a-photo.png)
 
-*Both sources are ready for generation.*
+## Required assignment evidence still to attach
 
-## 6. Demonstrate the spoken correction
+The local screenshot set supplies many of the requested examples. Add the
+remaining evidence requested by the build guide before treating this page as
+final:
 
-The Notes view combines the recognized board text and the explanation by step.
-Its table has **On the board**, **What you said**, and **Correction** columns.
+- A second team member's result and any remaining feedback-test captures.
+- The before/after re-record/rebuild pair.
+- Final Chrome/Safari/Edge browser table and keyboard-accessibility results.
 
-In step 2, the board text remains **σ = 1.4**, while the shaded correction says
-sigma should be **2**. Keeping both values visible shows the written source and
-the later spoken correction together.
+For readable screenshots, hide tokens, email addresses, unrelated photos,
+question text that identifies a tester, and other private material.
 
-![Generated notes retaining sigma 1.4 alongside the correction to 2](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/08-notes-correction.png)
-
-*The original board value and separate spoken correction in step 2.*
-
-## 7. Review flashcards
-
-Open **Study**. Select a card to flip between its question and answer; the card
-also identifies its source step. Use **Previous** and **Next card** to navigate,
-mark a card **Got it** or **Still learning**, and select **Only cards I don't
-know yet** to focus on unknown cards.
-
-![Generated flashcard with review controls and unknown-only filter](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/09-flashcards.png)
-
-*A question card with navigation, review marks, and the filter.*
-
-## 8. Study tutor
-
-In **Ask your notes**, enter a question and submit it. The following examples
-show a question covered by the board and one outside the saved material.
-
-### Covered question
-
-Ask **“What correction was made to sigma?”** In the later Edge test, the tutor
-answered that sigma was corrected from **1.4 to 2** and displayed **Steps
-used: 2**.
-
-![Edge tutor answer identifying the sigma correction and citing step 2](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/edge-compatibility/07-tutor-covered.png)
-
-*The covered question and its source step, observed in Edge.*
-
-### Uncovered question
-
-Ask **“What is the capital of France?”** The tutor identifies that the saved
-Canny material does not cover the question.
-
-![Tutor response marking the France question as not covered](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/11-tutor-uncovered.png)
-
-*The unrelated question is marked as not covered by the material.*
-
-An earlier Chrome observation produced a correct sigma answer but also displayed
-the **Not covered by your material** label. Later Edge and Safari tests showed
-the covered question with step 2 and without that inconsistent label. Those
-later results do not establish a Chrome retest; the earlier observation remains
-in the Chrome report.
-
-## 9. Replace material, re-record and rebuild
-
-1. From **Notes**, select **Replace photo** and upload or import a board in the
-   same session. Alternatively, choose **Re-record**, capture a new explanation,
-   and select **Use this recording**.
-2. After changed material is saved, StudyBoard indicates that existing notes and
-   cards need a rebuild. Select **Rebuild** on Notes.
-3. Review the regenerated notes and cards. The Chrome and Edge tests observed
-   that rebuilt cards started with no cards marked known.
-
-![Rebuild-required notice after a replacement recording was saved](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/12-rebuild-needed.png)
-
-*The notice appears after the replacement recording is saved.*
-
-![Rebuilt flashcards with zero cards marked known](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/12b-rebuilt-cards.png)
-
-*The rebuilt deck's review state. The device-photo replacement test re-uploaded
-the same board; it did not compare different board content.*
-
-## 10. Error and retry
-
-In the Edge test, blocking microphone permission produced a clear message and a
-**Try again** control. After permission was restored and the page reloaded, a
-fresh recording started. The test did not exercise that original retry button
-after the reload.
-
-![Microphone access blocked message and retry control in Edge](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/edge-compatibility/12-microphone-blocked.png)
-
-*The microphone permission error, with instructions to allow access.*
-
-A separate Google Photos cancellation check displayed a window-closed message.
-In Edge, **Try again** reopened authorization, and a later user-performed retry
-successfully imported the photo. The Chrome attempt remained blocked for its
-test account.
-
-![Google Photos window-closed message and Try again control](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/application-demo/13-error-retry.png)
-
-*The window-closed message observed during the Chrome pass.*
-
-## 11. Demonstration results and evidence
-
-The recorded workflow shows a student moving from a photographed board and
-spoken explanation to generated notes, flashcards, and grounded tutor responses.
-It also demonstrates a separate spoken correction, replacement and rebuild, and
-representative error and recovery behavior.
-
-Browser observations are documented in the
-[Chrome compatibility report](https://github.com/dishd123/StudyBoard/blob/main/docs/chrome-compatibility.md),
-[Edge compatibility report](https://github.com/dishd123/StudyBoard/blob/main/docs/edge-compatibility.md),
-and [Safari compatibility report](https://github.com/dishd123/StudyBoard/blob/main/docs/safari-compatibility.md).
-The Chrome report retains the covered-tutor inconsistency and its blocked
-Photos import; the later Edge and Safari reports record their own successful
-checks. The Safari report also notes that its exact recording MIME type was not
-observed. The reports distinguish screenshots from tester-confirmed actions,
-including Google Photos import and audible playback.
-
-# Part B — Processing and deployment evidence
-
-The original project evidence identifies Google Photos, accessed through the
-Google Photos Picker API, as the project's approved SocialNetwork X source.
-Device upload is also available and was described in the original evidence as
-the main path for friends and family. Following instructor feedback on November 4,
-Gemini reads handwriting directly; Cloud Vision is not used. The application
-stores a bounded preview and recognized steps, while Gemini reads the larger
-processing copy. The build validates the material, runs the notes agent and
-then the cards agent, and saves the result.
-
-The following original captures document processing checks, logs, agent checks
-and deployment. They are retained as project evidence; they are not screenshots
-of every step in the Canny walkthrough above.
-
-## Original processing and deployment captures
+## Processing and deployment evidence
 
 These are the supplied captures of direct Gemini checks and server logs:
 
-![Gemini photo check with clear writing](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/gemini-photo-clear.png)
+![Gemini photo check with clear writing](images/gemini-photo-clear.png)
 
-![Gemini photo check with messy writing](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/gemini-photo-messy.png)
+![Gemini photo check with messy writing](images/gemini-photo-messy.png)
 
-![Gemini photo check with no writing](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/gemini-photo-no-writing.png)
+![Gemini photo check with no writing](images/gemini-photo-no-writing.png)
 
-![Gemini audio check](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/gemini-audio.png)
+![Gemini audio check](images/gemini-audio.png)
 
-![Gemini server log](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/logs-gemini.png)
+![Gemini server log](images/logs-gemini.png)
 
-![ADK server log](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/logs-adk.png)
+![ADK server log](images/logs-adk.png)
 
-![Photos and Firestore server log](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/logs-photos-firestore.png)
+![Photos and Firestore server log](images/logs-photos-firestore.png)
 
-![Frontend diagnostics log](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/logs-frontend.png)
+![Frontend diagnostics log](images/logs-frontend.png)
 
 The supplied ADK and deployment captures are:
 
-![ADK agent test](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/agents-test-1.png)
+![ADK agent test](images/agents-test-1.png)
 
-![ADK agent check](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/agent-check.png)
+![ADK agent check](images/agent-check.png)
 
-![Cloud Run service](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/cloudrun-service.png)
+![Cloud Run service](images/cloudrun-service.png)
 
-![Cloud Run secrets configuration](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/cloudrun-secrets.png)
-
-
-# Part C — Additional behavior and observations
-
-## Original demonstration captures
-
-These distinct captures from the original team-contributed page provide
-additional examples of the application and its error paths. They are separate
-from the Canny walkthrough above. In the original Chrome observation described
-above, a covered sigma answer was also labeled not covered; the later Edge and
-Safari observations did not reproduce that label. The older observation should
-not be treated as proof of a successful covered response.
-
-<details>
-<summary>View original demonstration captures</summary>
-
-![Account creation with a dummy email account](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/email-account.png)
-
-![Upload a photo from a device](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/photo-upload.png)
-
-![Import a photo from Google Photos](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/photo-import.png)
-
-![Before adding the new photo](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/new-photo-before.png)
-
-![After adding the new photo](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/new-photo-after.png)
-
-![Recording](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/recording.png)
-
-![Saved recording result](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/recording-result.png)
-
-![Notes result from the live application](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/notes-tab.png)
-
-![Sigma correction example](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/sigma-notes.png)
-
-![Original covered tutor example from another session](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/tutor-covered.png)
-
-![Tutor question not covered by the saved material](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/tutor-not-covered.png)
-
-![Audio result after replacing the recording](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/new-audio-after.png)
-
-![Error message with a retry option](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/error-try-again.png)
-
-![Google Photos selection must be finished before import](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/fallback-finish-picking.png)
-
-![Unsupported photo fallback](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/fallback-not-a-photo.png)
-
-</details>
-
-### Original evidence checklist
-
-The original page called for a second team member's result and any remaining
-feedback-test captures, a before/after re-record/rebuild pair, and a final
-Chrome/Safari/Edge browser table with keyboard-accessibility results. The
-browser-specific reports linked above now record their respective observations;
-they should not be read as a full accessibility or security audit. The original
-guidance also called for hiding tokens, email addresses, unrelated photos, and
-tester-identifying question text in readable screenshots.
+![Cloud Run secrets configuration](images/cloudrun-secrets.png)
 
 ## Fallback behavior
 
@@ -321,12 +144,11 @@ tester-identifying question text in readable screenshots.
 - More than 30 AI calls in an hour is rate-limited with a plain message.
 - Errors expose a **Try again** action when retry is available.
 
-## Original accessibility and browser evidence
+## Accessibility and browser results
 
-![Lighthouse evidence](https://raw.githubusercontent.com/wiki/dishd123/StudyBoard/images/lighthouse.png)
+![Lighthouse evidence](images/lighthouse.png)
 
-The original page called for the F21 keyboard-use result, examples of image alt
-text and screen-reader-announced status messages, and a browser results table.
-The linked compatibility reports above record the later browser versions,
-dates, results, and limitations; they do not imply every earlier issue was
-retested in every browser.
+Add the keyboard-use result from F21, examples of image alt text and
+screen-reader-announced status messages, and the final browser table. Record
+browser/version, date, pass/fail, and notes for Chrome, Safari, and Edge. Do not
+claim cross-browser success until those tests have actually been run.
