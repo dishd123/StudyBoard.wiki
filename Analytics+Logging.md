@@ -1,74 +1,173 @@
-# Analytics+Logging
+# Analytics & Logging
 
-## Report and dashboard links
+StudyBoard integrates **Google Analytics 4 (GA4), Google Data Studio, Google Cloud Logging, and Cloud Monitoring** to understand application usage, monitor backend operations, and diagnose issues.
 
-- **Analytics and Logging report:** [Read Analytics&Logging.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf)
-- **Google Data Studio report (four pages: Who came, The flow, AI, and Devices):** https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56
-- **Google Cloud Monitoring dashboard (StudyBoard operations):** https://console.cloud.google.com/monitoring/dashboards/builder/d394f014-b2e7-4219-864d-3be057755a2f;duration=P14D?project=gen-lang-client-0800605818
+These services help us answer three questions:
 
-Google Data Studio was renamed Looker Studio; the four-page report above is the
-Data Studio/Looker Studio deliverable, not a separate dashboard from it. Cloud
-Monitoring is a separate Google Cloud dashboard for application operations and
-logs. Opening it requires access to the Google Cloud project.
+- **Usage:** How are people interacting with StudyBoard?
+- **AI activity:** How is the application using Gemini and Google ADK?
+- **Reliability:** What happens when application operations succeed or fail?
 
-## Dashboard screenshots
+**Project report:** [Analytics&Logging.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf)
 
-### Google Data Studio report
+**Interactive dashboard:** [View StudyBoard in Google Data Studio](https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56)
+
+---
+
+## 1. Analytics Implementation
+
+### Architecture
+
+StudyBoard collects selected analytics events from both its React frontend and Express backend.
+
+| Component | Implementation | Purpose |
+|---|---|---|
+| React frontend | Firebase Analytics / GA4 | Tracks selected user interactions and application events |
+| Express backend | GA4 Measurement Protocol | Sends selected server-side events, including AI operations |
+| Google Data Studio | Analytics reports | Visualizes usage, engagement, AI activity, and device information |
+| Cloud Monitoring | Cloud Run metrics | Monitors operational metrics such as requests, latency, and instances |
+
+**Implementation references:**
+
+- [Frontend analytics](https://github.com/dishd123/StudyBoard/blob/main/frontend/src/services/analytics.js)
+- [Backend GA4 service](https://github.com/dishd123/StudyBoard/blob/main/backend/services/ga4Service.js)
+
+### Google Data Studio Dashboard
+
+Our reporting dashboard is organized into four pages:
+
+| Dashboard page | Focus |
+|---|---|
+| **Who came** | Visitor activity and engagement |
+| **The flow** | Application usage and interaction patterns |
+| **AI** | AI-related events and reported token usage |
+| **Devices** | Device and platform information |
+
+[Open the interactive dashboard](https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56)
+
+
+#### Dashboard evidence
 
 | Who came | The flow |
 | --- | --- |
-| ![Who came page](images/looker-who-came.png) | ![The flow page](images/looker-flow.png) |
+| ![Who came dashboard](images/looker-who-came.png) | ![Application flow dashboard](images/looker-flow.png) |
+| Visitor activity and engagement. | Reported interaction events. |
 | AI | Devices |
-| ![AI page](images/looker-ai.png) | ![Devices page](images/looker-devices.png) |
+| ![AI dashboard](images/looker-ai.png) | ![Devices dashboard](images/looker-devices.png) |
+| AI activity and reported token usage. | Device and platform information. |
 
-### Google Cloud Monitoring dashboard
+![GA4 realtime view](images/ga4-realtime.png)
 
-![StudyBoard operations dashboard](images/monitoring-dashboard.png)
+*Historical GA4 realtime view; it does not independently establish delivery of every event.*
+### Analytics Snapshot — November 29, 2026
 
-The Cloud Monitoring screenshot shows no data for the custom call-count and
-call-latency charts in its selected time range. The Cloud Run charts are shown
-separately; do not treat the empty custom charts as evidence of zero calls.
+The dashboard screenshots captured on November 29 displayed the following values:
 
-The local screenshot set has a GA4 realtime capture:
+| Metric | Reported value |
+|---|---:|
+| Active users | **44** |
+| Sessions | **69** |
+| Reported total AI tokens | **87,812** |
 
-![GA4 realtime evidence](images/ga4-realtime.png)
+These metrics provide an overview of reported application activity and AI usage.
 
-## What the application measures
+The numbers represent a historical dashboard snapshot, not independently verified semester totals. They may include development and testing activity. The dashboard's automatic reporting-window boundaries and timezone could not be established.
 
-The client and server send allowlisted events to Google Analytics 4 (GA4).
-Client events describe application interactions such as page/workspace views,
-sign-in, session actions, photo import, recording, study-set builds, card
-reviews, and tutor questions. Server events describe backend work such as
-Gemini/ADK runs and database operations. Cloud Logging receives structured
-server logs for external calls; safe frontend diagnostics are sent to the
-backend logging route.
+Detailed visualizations, metric interpretations, and limitations are available in the [Analytics&Logging report](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf).
 
-The dashboards are intended to show the testing period's traffic and workflow
-completion, plus AI/backend activity. Report actual dates, units, denominators,
-and the selected test period from the final dashboards; do not infer usage from
-the design of an event or from a local test.
+---
 
-## Privacy and limits
+## 2. Google Cloud Logging
 
-The analytics and diagnostic payloads must not include photos, audio, raw
-transcripts, generated notes, tutor questions or answers, email addresses,
-access tokens, or API keys. Events use allowlisted metadata and stable
-categories rather than raw content.
+StudyBoard implements structured logging to help investigate application behavior and backend operations.
 
-Metrics describe observed application events, not unique people with certainty,
-learning outcomes, or whether the material improved a student's grades.
-Friends-and-family data is a small, time-bounded sample; test/debug traffic and
-consent or browser restrictions may affect counts. State the actual reporting
-window and any collection gaps in the linked PDF.
+### Frontend Logging
 
-## Evidence to attach
+The React application records selected informational and error events through `clientLogger.js`.
 
-The dashboard links, screenshots, and linked PDF document the available evidence. Friends-and-family recruitment and results have not been independently verified.
+For authenticated users, log entries can be forwarded through the Express `/api/client-logs` endpoint and written to Google Cloud Logging.
 
-## Analytics&Logging report (Project 2)
+**Observed evidence:** The captured logs include an `app_loaded` event, consistent with the application's frontend logging implementation.
 
-The [Analytics&Logging report (PDF)](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf) follows the instructor's Analytics and Logging headings. It covers client and server analytics, three metrics with visualizations and limitations, and frontend and backend logging code and results.
+**Source code:**
 
-The November 29, 2026 Data Studio captures show 44 active users, 69 sessions, and 87,812 reported total tokens. These are snapshot values, not verified semester totals. The automatic reporting boundaries and timezone are unverified, and the traffic may include development and tests. The report's active-user and AI chart images are partially cropped; the original dashboard provides fuller views.
+- [React client logger](https://github.com/dishd123/StudyBoard/blob/main/frontend/src/services/clientLogger.js)
+- [Express client-logs endpoint](https://github.com/dishd123/StudyBoard/blob/main/backend/routes/clientLogs.js)
 
-The React frontend and Express backend are instrumented for selected GA4 events, but individual event delivery was not independently confirmed. The evidence includes an `app_loaded` log entry and a backend `firestore.updateCard ok` event. Metadata-only observations also include Gemini and ADK operations and one ADK error whose cause was not inspected; log entries alone do not establish the correctness of generated answers.
+
+![Redacted Cloud Run log entries including app_loaded](images/step1-frontend-app-loaded.png)
+
+*Redacted historical Cloud Run logs show the `app_loaded` event. The expanded source field is not visible in this capture.*
+
+### Backend Logging
+
+The Express backend uses structured logging for selected database operations, Gemini requests, and Google ADK execution.
+
+Log entries can contain operation names, success or failure status, and latency information, helping developers identify where failures occur.
+
+**Verified Firestore example:**
+
+A flashcard was marked **Got it** in StudyBoard, changing its Firestore field from `known: false` to `known: true`.
+
+The Cloud Logging evidence includes:
+
+`firestore.updateCard ok`
+
+This log shows a successful card-update operation. The before-and-after Firestore images separately show the demonstrated card state change; the screenshot alone does not link the log entry to that specific action.
+
+Additional metadata-only log observations identified Gemini and ADK operations, including successful operations and one ADK error. The error's underlying cause was not independently established.
+
+**Source code:**
+
+- [Backend structured logging](https://github.com/dishd123/StudyBoard/blob/main/backend/services/logCall.js)
+- [Firestore persistence](https://github.com/dishd123/StudyBoard/blob/main/backend/services/sessionStore.js)
+- [Gemini integration](https://github.com/dishd123/StudyBoard/blob/main/backend/services/geminiClient.js)
+- [ADK execution](https://github.com/dishd123/StudyBoard/blob/main/backend/agents/runAgent.js)
+
+
+![Redacted Logs Explorer results](images/step1-backend-logs-explorer.png)
+
+*Redacted historical Logs Explorer results include a successful Firestore card-update event.*
+
+![StudyBoard Cloud Monitoring dashboard](images/monitoring-dashboard.png)
+
+*Historical Cloud Monitoring dashboard. Custom call-count and latency charts show no data in the selected range; this does not establish zero calls.* [Open the Cloud Monitoring dashboard](https://console.cloud.google.com/monitoring/dashboards/builder/d394f014-b2e7-4219-864d-3be057755a2f;duration=P14D?project=gen-lang-client-0800605818) (project access required).
+
+---
+
+## 3. Key Findings and Limitations
+
+### Key Findings
+
+- Both frontend and backend analytics instrumentation are implemented.
+- Google Data Studio provides four pages for examining reported application activity.
+- Cloud Logging provides observable evidence of application operations, including a successful Firestore card update.
+- Combining analytics and operational logs helps the team examine usage patterns and investigate technical issues.
+
+
+### Privacy
+
+Analytics and diagnostic payloads are designed to exclude photos, audio, raw transcripts, generated notes, tutor questions or answers, email addresses, access tokens, and API keys. Published evidence should be reviewed within that boundary.
+### Evidence Limitations
+
+- Exact reporting dates and timezone for the automatic dashboard range remain unverified.
+- Individual GA4 event delivery was not independently confirmed through direct GA4 property access.
+- Reported activity may include development and testing traffic. Friends-and-family recruitment was not independently verified.
+- The available Gemini and ADK log observations do not independently establish the quality of generated AI responses.
+- Two charts in the PDF are partially cropped; fuller visualizations are available through the interactive Data Studio dashboard.
+
+These limitations are documented to distinguish verified observations from interpretations.
+
+---
+
+## 4. Report and Supporting Resources
+
+**Final Report:** [Analytics&Logging.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf)
+
+**Live Dashboard:** [Google Data Studio](https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56)
+
+**Project Repository:** [StudyBoard on GitHub](https://github.com/dishd123/StudyBoard)
+
+**Live Application:** [StudyBoard](https://studyboard-389363739519.us-central1.run.app)
+
+The PDF contains the detailed analytics comparisons, three quantitative metric analyses, frontend/backend logging code, collected evidence, and discussion required for CS651 Project 2.
