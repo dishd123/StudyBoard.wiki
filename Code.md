@@ -5,7 +5,7 @@
 All source code, HTML, images, and supporting files are in the
 [StudyBoard GitHub repository](https://github.com/dishd123/StudyBoard).
 
-- `frontend/`: React application and Project 1 pages. The app code is under
+- `frontend/`: React application. The app code is under
   `src/components/`, `src/pages/`, `src/hooks/`, `src/services/`, and
   `src/app/`; static images are under `public/images/`.
 - `backend/`: Express application on Node.js. API routes are in `routes/`,

@@ -3,12 +3,31 @@
 ## Report and dashboard links
 
 - **Analytics and Logging report:** `[Add the committed docs/Analytics&Logging.pdf link.]`
-- **Looker Studio dashboard:** `[Add the shared dashboard URL.]`
-- **Google Cloud Monitoring dashboard:** `[Add the dashboard URL if shareable.]`
+- **Google Data Studio report (four pages: Who came, The flow, AI, and Devices):** https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56
+- **Google Cloud Monitoring dashboard (StudyBoard operations):** https://console.cloud.google.com/monitoring/dashboards/builder/d394f014-b2e7-4219-864d-3be057755a2f;duration=P14D?project=gen-lang-client-0800605818
 
-Attach the dashboard screenshots requested by the project guide:
-`looker-who-came.png`, `looker-flow.png`, `looker-ai.png`, and
-`monitoring-dashboard.png`.
+Google Data Studio was renamed Looker Studio; the four-page report above is the
+Data Studio/Looker Studio deliverable, not a separate dashboard from it. Cloud
+Monitoring is a separate Google Cloud dashboard for application operations and
+logs. Opening it requires access to the Google Cloud project.
+
+## Dashboard screenshots
+
+### Google Data Studio report
+
+| Who came | The flow |
+| --- | --- |
+| ![Who came page](images/looker-who-came.png) | ![The flow page](images/looker-flow.png) |
+| AI | Devices |
+| ![AI page](images/looker-ai.png) | ![Devices page](images/looker-devices.png) |
+
+### Google Cloud Monitoring dashboard
+
+![StudyBoard operations dashboard](images/monitoring-dashboard.png)
+
+The Cloud Monitoring screenshot shows no data for the custom call-count and
+call-latency charts in its selected time range. The Cloud Run charts are shown
+separately; do not treat the empty custom charts as evidence of zero calls.
 
 The local screenshot set has a GA4 realtime capture:
 
@@ -44,7 +63,7 @@ window and any collection gaps in the linked PDF.
 
 ## Evidence to attach
 
-Add the report PDF, shared Looker Studio link, the three Looker screenshots,
-and the Cloud Monitoring screenshot. The local screenshot set contains GA4
-realtime evidence but not the requested Looker or Cloud Monitoring dashboard
-captures, so this page deliberately makes no numerical claims.
+The dashboard links and screenshots above document the current setup. Add the
+Analytics and Logging report PDF and its friends-and-family analysis after the
+test is complete. Until then, this page makes no claims about that test's
+results.

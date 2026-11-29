@@ -1,7 +1,7 @@
 # Project proposal
 
-Revised proposal (October 19, 2026):
-[Revised-Proposal-2-StudyBoard.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Revised-Proposal-2-StudyBoard.pdf)
+Final proposal PDF:
+[Proposal_StudyBoard.pdf](documents/Proposal_StudyBoard.pdf)
 
 ## References
 
@@ -17,8 +17,3 @@ Revised proposal (October 19, 2026):
    https://firebase.google.com/docs/firestore
 6. Google. Cloud Run: deploying from source code.
    https://cloud.google.com/run/docs/deploying-source-code
-
-> **Publish check:** The linked PDF is not present in the current local `docs/`
-> directory. Add the submitted proposal at
-> `docs/Revised-Proposal-2-StudyBoard.pdf` or update this link to the final
-> location before publishing.

@@ -43,10 +43,8 @@ build. The fifth capture and commit-history screenshot still need to be added.
 | Board screenshot 2 | November 17, 2026 | ![Board screenshot 2](images/board-2-11-17.png) |
 | Board screenshot 3 | November 20, 2026 | ![Board screenshot 3](images/board-3-11-20.png) |
 | Board screenshot 4 | November 22, 2026 | ![Board screenshot 4](images/board-4-11-22.png) |
-| Commit history | `[capture date]` | `images/commits-2026-11-29.png` |
+| Commit history | November 22, 2026 | ![Commit History](images/commit-history.png) |
 
-The local screenshot set also includes `thumbnail-code.png`, an implementation
-detail capture. The commit-history image is not in the local screenshot set.
 
 ## Major code areas
 
@@ -71,7 +69,7 @@ deployment commands.
 ## Team contributions
 
 The GitHub issue and commit history is the source of truth for individual
-contributions. These examples are not a complete authorship accounting:
+contributions.
 
 - **Disha Deshmukh:** integrated the core application and backend; commits
   include photo upload (#171), email/password sign-in (#170), and the ADK
@@ -81,26 +79,6 @@ contributions. These examples are not a complete authorship accounting:
 - **Huda Joad:** owned Firestore schema and analytics planning/documentation
   issues, including #31, #58, #92, and #94.
 - **Ndeye Traore:** coordinated friends-and-family testing and tester feedback.
-
-Add the requested commit-history screenshot and update this summary from the
-final issue/PR log before publishing. The code table is a guide to major
-components, not an exhaustive list of every source file or contributor.
-
-## Changes from the proposal and known limits
-
-- Cloud Vision is not used. Gemini reads the handwriting, following instructor
-  feedback to try Gemini alone first.
-- The Project 1 pages moved from AWS to the same Cloud Run service as the app.
-- Email/password accounts were added alongside Google sign-in.
-- Device photo upload is the main path; Google Photos import remains available.
-- Each session holds one photo and one processed recording. Replacing either
-  input makes an existing study set need a rebuild.
-- Unreadable handwriting is marked rather than guessed. Messy handwriting can
-  reduce note quality.
-- A rebuild replaces the generated cards; previous “known” marks do not carry
-  over.
-- Safari audio behavior must be described from the final browser test table;
-  include the observed browser/version and outcome rather than generalizing.
 
 ## Friends-and-family test week
 

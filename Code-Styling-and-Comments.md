@@ -1,8 +1,7 @@
 # Code Styling and Comments
 
 StudyBoard uses consistent conventions to make a multi-person codebase
-testable and traceable to focused GitHub issues. These are the conventions used
-in this repository, not a separate JavaScript standard.
+testable and traceable to focused GitHub issues.
 
 ## Naming
 

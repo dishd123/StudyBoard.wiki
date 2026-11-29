@@ -1,6 +1,6 @@
 # Google Database
 
-Issue #31 contains the schema contract. This page summarizes the implemented
+This page summarizes the implemented
 Firestore structure and operations. The database is the `(default)` database
 in Firestore Native mode, Standard edition.
 
@@ -110,10 +110,9 @@ Queries used by the app:
 ascending and `createdAt` descending. Card sorting happens in application code,
 so the unknown-card filter does not require another composite index.
 
-## Evidence to attach
+## Screenshots: Data structure and before/after captures
 
-Issue #92 asks for screenshots of database setup, structure, and data changes.
-The local screenshot set contains the data structure and before/after captures:
+The screenshots contains the data structure and before/after captures:
 
 ### Stored documents
 
@@ -141,10 +140,6 @@ The local screenshot set contains the data structure and before/after captures:
 
 ![After deleting a session](images/db-remove-after.png)
 
-The screenshot set also includes `db-thumbnail.png` and `thumbnail-code.png`.
-
-Redact project credentials and any real user data. Never include API keys,
-tokens, private emails, or full question content from testers.
 
 ## Source
 
