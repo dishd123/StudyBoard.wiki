@@ -34,8 +34,10 @@ time.
 
 ## Project history
 
-The available board captures show the project board at four points in the
-build. The fifth capture and commit-history screenshot still need to be added.
+The board captures show five recorded states during the project. The fifth was
+captured from the public project board on November 28, 2026, at 9:13:12 PM
+Pacific Standard Time (UTC−08:00); the timestamp was recorded alongside the
+capture and is not displayed within the image.
 
 | Evidence | Date | Image |
 | --- | --- | --- |
@@ -43,6 +45,7 @@ build. The fifth capture and commit-history screenshot still need to be added.
 | Board screenshot 2 | November 17, 2026 | ![Board screenshot 2](images/board-2-11-17.png) |
 | Board screenshot 3 | November 20, 2026 | ![Board screenshot 3](images/board-3-11-20.png) |
 | Board screenshot 4 | November 22, 2026 | ![Board screenshot 4](images/board-4-11-22.png) |
+| Board screenshot 5 | November 28, 2026, 9:13:12 PM PST | ![Board screenshot 5](images/board-5-11-28.png) |
 | Commit history | November 22, 2026 | ![Commit History](images/commit-history.png) |
 
 

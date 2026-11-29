@@ -97,13 +97,29 @@ show a plain message and a retry action.
 
 ![Unsupported photo fallback](images/fallback-not-a-photo.png)
 
+## Second Team Member Demonstration — Huda Joad
+
+Disha's programming-lecture walkthrough above and Huda Joad's separate
+operating-systems session show results from two team members. Huda's material
+view shows her board image and the saved text from her spoken explanation; her
+Study view shows the resulting six-card deck. These screenshots have been cropped
+to remove browser, session and account identifiers.
+
+![Huda's operating-systems board and saved explanation](images/huda-material-redacted.png)
+
+![Huda's generated operating-systems flashcards](images/huda-flashcards-redacted.png)
+
+See [Issue #86](https://github.com/dishd123/StudyBoard/issues/86) for the
+historical account-testing evidence. Huda's two accounts are not presented as
+two separate team members.
+
 ## Required assignment evidence still to attach
 
 The local screenshot set supplies many of the requested examples. Add the
 remaining evidence requested by the build guide before treating this page as
 final:
 
-- A second team member's result and any remaining feedback-test captures.
+- Any remaining feedback-test captures.
 - The before/after re-record/rebuild pair.
 - Any remaining accessibility evidence beyond the representative browser and keyboard checks summarized below.
 
