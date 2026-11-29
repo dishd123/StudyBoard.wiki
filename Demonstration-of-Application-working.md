@@ -29,8 +29,9 @@ recognized steps; Gemini reads the larger processing copy.
 
 ![Import a photo from Google Photos](images/photo-import.png)
 
-The local screenshot set also includes a before/after pair for adding a new
-photo:
+The captured programming-lecture board lists variables and data types,
+if/else statements, and loops. The local screenshot set also includes a
+before/after pair for adding a new photo:
 
 ![Before adding the new photo](images/new-photo-before.png)
 
@@ -50,13 +51,21 @@ explanation/correction/emphasis points.
 ## Build and review notes
 
 Choose **Make notes and flashcards**. The server validates the material, runs
-the notes agent and then the cards agent, and saves the result. In this example,
-the board says `σ = 1.4`; the spoken explanation corrects it to `2`. Notes keep
-the written value and show the spoken correction separately.
+the notes agent and then the cards agent, and saves the result. In the
+programming-lecture example, the notes align the three recognized board topics
+with the recorded explanations; the screenshot shows no corrections for those
+three rows.
 
-![Notes result from the live application](images/notes-tab.png)
+![Notes result from the programming-lecture example](images/notes-tab.png)
 
-![Sigma correction example](images/sigma-notes.png)
+### Separate correction example
+
+This team-contributed capture shows a separate Gaussian-blur example: its
+saved audio points identify a correction from 1.4 to 2. It is a different
+session from the programming-lecture board above and shows the Material view,
+not the Notes view.
+
+![Separate Gaussian-blur material and saved audio correction](images/sigma-notes.png)
 
 ## Study and ask the tutor
 
@@ -69,10 +78,10 @@ answers and indicates when the material does not cover a question.
 
 ![Tutor question not covered by the saved material](images/tutor-not-covered.png)
 
-> **Verification note:** The observed covered-question screenshot showed the
-> answer text citing step 2 while the interface also showed “Not covered by your
-> material.” Capture the final, consistent result after this discrepancy is
-> resolved; do not present the old screenshot as proof of correct coverage.
+The covered example above cites step 2. In a separate earlier Chrome
+compatibility test, a covered answer was also labeled “Not covered”; that
+observation is retained in the [Chrome report](https://github.com/dishd123/StudyBoard/blob/main/docs/chrome-compatibility.md).
+The two screenshots and sessions should not be conflated.
 
 ## Replace material, rebuild, and retry
 
@@ -96,14 +105,19 @@ final:
 
 - A second team member's result and any remaining feedback-test captures.
 - The before/after re-record/rebuild pair.
-- Final Chrome/Safari/Edge browser table and keyboard-accessibility results.
+- Any remaining accessibility evidence beyond the representative browser and keyboard checks summarized below.
 
 For readable screenshots, hide tokens, email addresses, unrelated photos,
 question text that identifies a tester, and other private material.
 
 ## Processing and deployment evidence
 
-These are the supplied captures of direct Gemini checks and server logs:
+Firestore structure, stored session data, cards, questions and historical
+database-operation examples are documented in the [Google Database Wiki](https://github.com/dishd123/StudyBoard/wiki/Google-Database).
+
+These are the supplied captures of direct Gemini checks and server logs. The
+filtered Gemini, ADK and Photos/Firestore log views show no matching entries;
+the frontend diagnostics capture shows an error entry:
 
 ![Gemini photo check with clear writing](images/gemini-photo-clear.png)
 
@@ -148,7 +162,47 @@ The supplied ADK and deployment captures are:
 
 ![Lighthouse evidence](images/lighthouse.png)
 
-Add the keyboard-use result from F21, examples of image alt text and
-screen-reader-announced status messages, and the final browser table. Record
-browser/version, date, pass/fail, and notes for Chrome, Safari, and Edge. Do not
-claim cross-browser success until those tests have actually been run.
+Representative keyboard and responsive results are recorded in the Edge and
+Safari sections below. The separate [Chrome report](https://github.com/dishd123/StudyBoard/blob/main/docs/chrome-compatibility.md)
+records its own environment, outcomes and limitations. F21 keyboard-use
+evidence, examples of image alt text, and screen-reader-announced status
+messages remain to be added.
+
+
+### Microsoft Edge compatibility
+
+The [complete Edge report](https://github.com/dishd123/StudyBoard/blob/main/docs/edge-compatibility.md)
+records testing on November 26, 2026, with Microsoft Edge 158.0.4370.45
+(64-bit) on Windows NT 10.0 build 26200. These tests used separate Canny test
+material, not the programming-lecture board shown in the main walkthrough.
+
+The report records passes for Google sign-in, session creation, device photo
+upload, a later Google Photos import, recording, audible playback and
+re-recording, notes and flashcards, covered and uncovered tutor questions,
+replacement and rebuild, microphone-permission recovery, Picker cancellation
+and retry, keyboard navigation, and a 390 CSS-pixel responsive viewport.
+The Photos import and audible playback included user-confirmed observations.
+An earlier Photos authorization attempt showed an unverified-app warning.
+The original microphone retry button was not exercised; recording resumed after
+permission was restored and the page reloaded. The recording MIME type was not
+observed, and the responsive and keyboard checks were not a full accessibility
+audit.
+
+### Safari compatibility
+
+The [complete Safari report](https://github.com/dishd123/StudyBoard/blob/main/docs/safari-compatibility.md)
+records testing on November 26–27, 2026, in Safari 26.6 (21624.4.5.11.5)
+on macOS 26.6 (25G72), using a MacBook Air with Apple M5. The recorded results
+are **23 PASS, 0 FAIL, and 1 BLOCKED**. These checks also used separate Canny
+test material, not the programming-lecture board above.
+
+The tester reported successful Google authentication and Google Photos Picker
+import, recording and processing, audible playback, re-recording, notes and
+flashcards, covered and uncovered tutor questions, replacement and rebuild,
+microphone denial and recovery, Picker cancellation and reopening, keyboard
+navigation, and responsive checks at 390 CSS pixels. Some results were tester
+confirmations; sign-in, Picker, and active-recording screenshots were not
+captured. The selected recording MIME type was **not observed**, accounting for
+the blocked observation. Safari WebDriver opened an isolated window, so the
+authenticated workflow was tested in the regular Safari session. These checks
+are not a complete accessibility or security audit.
