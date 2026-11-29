@@ -2,7 +2,7 @@
 
 ## Report and dashboard links
 
-- **Analytics and Logging report:** `[Add the committed docs/Analytics&Logging.pdf link.]`
+- **Analytics and Logging report:** [Read Analytics&Logging.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf)
 - **Google Data Studio report (four pages: Who came, The flow, AI, and Devices):** https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56
 - **Google Cloud Monitoring dashboard (StudyBoard operations):** https://console.cloud.google.com/monitoring/dashboards/builder/d394f014-b2e7-4219-864d-3be057755a2f;duration=P14D?project=gen-lang-client-0800605818
 
@@ -63,7 +63,12 @@ window and any collection gaps in the linked PDF.
 
 ## Evidence to attach
 
-The dashboard links and screenshots above document the current setup. Add the
-Analytics and Logging report PDF and its friends-and-family analysis after the
-test is complete. Until then, this page makes no claims about that test's
-results.
+The dashboard links, screenshots, and linked PDF document the available evidence. Friends-and-family recruitment and results have not been independently verified.
+
+## Analytics&Logging report (Project 2)
+
+The [Analytics&Logging report (PDF)](https://github.com/dishd123/StudyBoard/blob/main/docs/Analytics%26Logging.pdf) follows the instructor's Analytics and Logging headings. It covers client and server analytics, three metrics with visualizations and limitations, and frontend and backend logging code and results.
+
+The November 29, 2026 Data Studio captures show 44 active users, 69 sessions, and 87,812 reported total tokens. These are snapshot values, not verified semester totals. The automatic reporting boundaries and timezone are unverified, and the traffic may include development and tests. The report's active-user and AI chart images are partially cropped; the original dashboard provides fuller views.
+
+The React frontend and Express backend are instrumented for selected GA4 events, but individual event delivery was not independently confirmed. The evidence includes an `app_loaded` log entry and a backend `firestore.updateCard ok` event. Metadata-only observations also include Gemini and ADK operations and one ADK error whose cause was not inspected; log entries alone do not establish the correctness of generated answers.
