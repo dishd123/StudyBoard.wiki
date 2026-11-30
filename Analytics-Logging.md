@@ -14,6 +14,8 @@ These services help us answer three questions:
 
 **Interactive dashboard:** [View StudyBoard in Google Data Studio](https://datastudio.google.com/reporting/55007cf5-1889-48f8-bd3c-ae8a7fca3d56)
 
+**Cloud Monitoring Dashboard:** [Link to the dashboard](https://console.cloud.google.com/monitoring/dashboards/builder/d394f014-b2e7-4219-864d-3be057755a2f;duration=P14D?project=gen-lang-client-0800605818&pageState=(%22eventTypes%22:(%22selected%22:%5B%22CLOUD_RUN_DEPLOYMENT%22,%22CLOUD_ALERTING_ALERT%22%5D)))
+
 ---
 
 ## 1. Analytics Implementation
