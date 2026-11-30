@@ -223,53 +223,147 @@ the blocked observation. Safari WebDriver opened an isolated window, so the
 authenticated workflow was tested in the regular Safari session. These checks
 are not a complete accessibility or security audit.
 
-## Application results from two team members — November 29, 2026
+## Application Demonstration — Two Team Members
 
-StudyBoard was tested using separate authenticated accounts belonging to **Venkatesh Katta** and **Disha Deshmukh**. Each participant confirmed ownership of their account, provided a spoken explanation, and confirmed understandable microphone playback. The testing assistant operated the application interface with their permission. The captures below show actual saved results, not mockups.
+*November 29, 2026 | CS651 Web Systems — StudyBoard Project 2*
 
-Both participants deliberately used the **same CS101 board photograph**, allowing comparable workflows; this demonstrates two distinct users, **not** different source-image coverage. Each participant's results are presented separately as required for the CS651 Project 2 application demonstration.
+### Overview
 
-### 1. Venkatesh — university-account CS101 session
+To evaluate StudyBoard across separate authenticated accounts, two team members — **Venkatesh Katta** and **Disha Deshmukh** — completed application demonstrations using their own accounts.
 
-The board was processed into four entries; the recording produced tagged explanation points. StudyBoard generated **four note rows** and **five flashcards**. A covered if/else question received an answer citing **step 2**. After **Got it** was selected, **1 known / 4 learning** remained displayed after reopening the session.
+Each demonstration followed the StudyBoard learning workflow:
 
-![Venkatesh university account: four generated CS101 note rows](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-notes.png)
+**Sign in → Upload board → Record explanation → Generate notes and flashcards → Ask tutor → Review flashcards**
 
-*Venkatesh's generated notes, captured from his university-account session.*
+Both participants used the same CS101 board image, providing a consistent source for comparing the generated results. Each supplied a separate spoken explanation and confirmed that their recording was audible and understandable.
 
-![Venkatesh: tutor answer to a covered if/else question citing step 2](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-tutor-covered.png)
+The demonstrations were performed with participant authorization, with the testing assistant operating the interface. The screenshots below capture actual application results rather than simulated examples.
 
-*The covered tutor answer refers to step 2 of the saved material.*
+### Results at a Glance
 
-Additional evidence: [generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-flashcard.png) · [saved Got it progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-card-progress.png).
+| Evaluation metric | Venkatesh | Disha |
+|---|:---:|:---:|
+| Authenticated account | Verified by participant | Verified by participant |
+| Extracted board entries | 4 | 4 |
+| Generated note rows | 4 | 4 |
+| Generated flashcards | 5 | 5 |
+| Covered tutor response | Correctly cites step 2 | Cites step 2; incorrect coverage label |
+| Uncovered tutor response | Correctly identified | Correctly identified |
+| Flashcard progress after reopening | 1 known / 4 learning | 1 known / 4 learning |
+| Documented issues | No issue in evaluated responses | 2 accuracy/classification issues |
 
-### 2. Disha — independently authenticated CS101 session
+The results demonstrate successful study-material generation and saved review progress across two participant-owned accounts, while also identifying areas requiring improvement.
 
-Disha's account processed the same CS101 board and a separate **43-second spoken recording**. StudyBoard generated **four note rows** and **five flashcards**. The first card's **Got it** state persisted after reopening. An unrelated geography question was correctly identified as outside the study material.
+---
 
-![Disha: four aligned notes with an unsupported reading-assignment inference visible](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-notes.png)
+### Demonstration 1 — Venkatesh Katta
 
-*Disha's generated notes. The homework row contains a documented AI accuracy error described below.*
+**Test scenario:** CS101 study session using the university account.
 
-![Disha: covered if/else answer cites step 2 but is incorrectly labeled not covered](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-covered-error.png)
+StudyBoard processed the uploaded board into four entries. After the spoken explanation was saved, the application generated four aligned notes and five flashcards.
 
-*The tutor cites step 2 but simultaneously marks the covered question as not covered.*
+#### Generated Study Notes
 
-Additional evidence: [generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-flashcard.png) · [correctly uncovered question](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-uncovered.png) · [saved Got it progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-card-progress.png).
+![Venkatesh's generated CS101 notes](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-notes.png)
 
-### Observed results and limitations
+*Figure 1. Four generated notes corresponding to the uploaded board and recorded explanation.*
 
-| Check | Venkatesh | Disha |
-| --- | --- | --- |
-| Separate participant-owned account | Participant-confirmed | Participant-confirmed |
-| Board/image processing | Four extracted entries | Four extracted entries |
-| Notes generated | Four rows | Four rows, **one unsupported inference** |
-| Flashcards generated | Five | Five |
-| Covered tutor answer | Answer cites step 2 | Answer cites step 2 **but has incorrect coverage label** |
-| Unrelated question | Correctly not covered | Correctly not covered |
-| Review progress after reopening | 1 known / 4 learning | 1 known / 4 learning |
-| Direct database inspection | Not part of these university-account captures | Not performed |
+#### Context-Aware Tutor
 
-**Known defects:** Disha's notes reinterpret “Chapter 3 homework” as a **reading** assignment, although the source material does not establish that. Her tutor response discusses the if/else topic and cites step 2 but incorrectly displays **“Not covered by your material.”** These are genuine observed failures and have not been silently corrected.
+The tutor answered a question about the saved if/else material and referenced **step 2**.
 
-**Evidence scope:** Both demonstrations used device photo upload, not a fresh Google Photos import. One flashcard answer was inspected in depth in each session; the other cards were not independently evaluated. The original recordings are not published. Participant confirmation supports account ownership and audible playback, whereas these screenshots provide application results; they do not establish a direct database audit or prove independent execution of the UI by each participant.
+![Venkatesh's covered tutor response](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-tutor-covered.png)
+
+*Figure 2. Tutor response using the saved study material and citing its source step.*
+
+#### Flashcard Review and Persistence
+
+The application generated five flashcards. After a card was marked **Got it**, the review state displayed **1 known / 4 learning**, which remained visible after reopening the session.
+
+**Supporting evidence:** [Generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-flashcard.png) · [Persisted review progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-card-progress.png)
+
+**Outcome:** The evaluated note generation, tutor response, and saved flashcard progress behaved as expected.
+
+---
+
+### Demonstration 2 — Disha Deshmukh
+
+**Test scenario:** Independently authenticated CS101 study session.
+
+Disha used the same CS101 source photograph with her own 43-second spoken recording. StudyBoard produced four note rows and five flashcards.
+
+The demonstration verified the primary workflow and also revealed two important output-quality issues.
+
+#### Generated Study Notes
+
+![Disha's generated CS101 notes](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-notes.png)
+
+*Figure 3. Four generated note rows. The homework entry contains an unsupported interpretation, discussed below.*
+
+The notes matched the general subject matter, but the Chapter 3 homework entry was described as a **reading assignment**. Neither the photographed board nor the transcript established that interpretation.
+
+This identifies an opportunity to improve how generated notes preserve source meaning without adding unsupported details.
+
+#### Tutor Response and Coverage Classification
+
+![Disha's covered tutor response showing incorrect classification](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-covered-error.png)
+
+*Figure 4. The tutor discusses the relevant if/else material and cites step 2, but incorrectly displays the not-covered indicator.*
+
+The tutor's answer referenced appropriate saved material; however, its **Not covered by your material** classification contradicted the answer.
+
+A separate question about the capital of France was correctly identified as outside the saved CS101 content.
+
+#### Flashcard Review and Persistence
+
+Five flashcards were generated. After selecting **Got it**, the first card's review state persisted when the session was reopened.
+
+**Supporting evidence:** [Generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-flashcard.png) · [Uncovered tutor question](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-uncovered.png) · [Persisted review progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-card-progress.png)
+
+**Outcome:** Core generation and persistence functions succeeded, with two documented accuracy/classification defects.
+
+---
+
+### Evaluation Findings
+
+| Area | Finding | Implication |
+|---|---|---|
+| Authentication | Both team members accessed separate accounts | Supports multi-account functional testing |
+| Image processing | Four entries extracted in each demonstration | The shared CS101 board was processed successfully |
+| Audio processing | Each explanation was saved and reviewed | Supports spoken-input functionality |
+| Notes and cards | Four note rows and five flashcards per session | Demonstrates study-material generation |
+| Tutor grounding | Responses cited saved steps | Shows source referencing, though classification was not consistently correct |
+| Review persistence | Known-card state survived reopening | Supports persistent flashcard progress |
+| Output accuracy | Two defects identified in Disha's session | Indicates areas for further validation |
+
+### Lessons Learned
+
+The demonstrations show that StudyBoard can transform photographed and spoken class material into study resources across separate user accounts.
+
+They also highlight two important engineering lessons:
+
+**1. Generated content must preserve source meaning.** Even when an AI-generated note is generally relevant, an unsupported detail can change the meaning of a student's assignment.
+
+**2. Tutor answers and coverage labels must remain consistent.** An answer that cites relevant material should not simultaneously be classified as uncovered without a valid reason.
+
+These observations provide concrete directions for improving output validation and tutor coverage classification.
+
+### Evidence Scope and Limitations
+
+The demonstrations establish observed application behavior, not comprehensive accuracy or security certification.
+
+- Both participants used the same CS101 photograph; different-image coverage was not evaluated in this comparison.
+- Photo input used device upload rather than a new Google Photos import.
+- One flashcard answer was examined in depth for each participant; the remaining cards were not independently evaluated.
+- Account ownership and audible playback were participant-confirmed. Raw recordings were not published.
+- Reopening the sessions demonstrated saved progress at the application level, but these particular tests did not include direct Firestore inspection.
+- Participants authorized the tests, while the testing assistant operated the interface.
+- The two documented failures are retained in the evidence rather than corrected or concealed.
+
+### Supporting Documentation
+
+The broader application workflow, including image import, recording, notes, flashcards, tutor behavior, rebuilds, and error handling, is described in the existing **Demonstration of Application working** Wiki page.
+
+The published repository also contains the [full set of nine team-member evidence screenshots](https://github.com/dishd123/StudyBoard/tree/main/docs/images/team-member-results/2026-11-29).
+
+These results support the CS651 Project 2 requirement to present separate application results from at least two team members. Final acceptance remains subject to instructor evaluation.
