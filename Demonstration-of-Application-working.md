@@ -222,3 +222,54 @@ captured. The selected recording MIME type was **not observed**, accounting for
 the blocked observation. Safari WebDriver opened an isolated window, so the
 authenticated workflow was tested in the regular Safari session. These checks
 are not a complete accessibility or security audit.
+
+## Application results from two team members — November 29, 2026
+
+StudyBoard was tested using separate authenticated accounts belonging to **Venkatesh Katta** and **Disha Deshmukh**. Each participant confirmed ownership of their account, provided a spoken explanation, and confirmed understandable microphone playback. The testing assistant operated the application interface with their permission. The captures below show actual saved results, not mockups.
+
+Both participants deliberately used the **same CS101 board photograph**, allowing comparable workflows; this demonstrates two distinct users, **not** different source-image coverage. Each participant's results are presented separately as required for the CS651 Project 2 application demonstration.
+
+### 1. Venkatesh — university-account CS101 session
+
+The board was processed into four entries; the recording produced tagged explanation points. StudyBoard generated **four note rows** and **five flashcards**. A covered if/else question received an answer citing **step 2**. After **Got it** was selected, **1 known / 4 learning** remained displayed after reopening the session.
+
+![Venkatesh university account: four generated CS101 note rows](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-notes.png)
+
+*Venkatesh's generated notes, captured from his university-account session.*
+
+![Venkatesh: tutor answer to a covered if/else question citing step 2](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-tutor-covered.png)
+
+*The covered tutor answer refers to step 2 of the saved material.*
+
+Additional evidence: [generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-flashcard.png) · [saved Got it progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/venkatesh-card-progress.png).
+
+### 2. Disha — independently authenticated CS101 session
+
+Disha's account processed the same CS101 board and a separate **43-second spoken recording**. StudyBoard generated **four note rows** and **five flashcards**. The first card's **Got it** state persisted after reopening. An unrelated geography question was correctly identified as outside the study material.
+
+![Disha: four aligned notes with an unsupported reading-assignment inference visible](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-notes.png)
+
+*Disha's generated notes. The homework row contains a documented AI accuracy error described below.*
+
+![Disha: covered if/else answer cites step 2 but is incorrectly labeled not covered](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-covered-error.png)
+
+*The tutor cites step 2 but simultaneously marks the covered question as not covered.*
+
+Additional evidence: [generated flashcard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-flashcard.png) · [correctly uncovered question](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-tutor-uncovered.png) · [saved Got it progress](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/team-member-results/2026-11-29/disha-card-progress.png).
+
+### Observed results and limitations
+
+| Check | Venkatesh | Disha |
+| --- | --- | --- |
+| Separate participant-owned account | Participant-confirmed | Participant-confirmed |
+| Board/image processing | Four extracted entries | Four extracted entries |
+| Notes generated | Four rows | Four rows, **one unsupported inference** |
+| Flashcards generated | Five | Five |
+| Covered tutor answer | Answer cites step 2 | Answer cites step 2 **but has incorrect coverage label** |
+| Unrelated question | Correctly not covered | Correctly not covered |
+| Review progress after reopening | 1 known / 4 learning | 1 known / 4 learning |
+| Direct database inspection | Not part of these university-account captures | Not performed |
+
+**Known defects:** Disha's notes reinterpret “Chapter 3 homework” as a **reading** assignment, although the source material does not establish that. Her tutor response discusses the if/else topic and cites step 2 but incorrectly displays **“Not covered by your material.”** These are genuine observed failures and have not been silently corrected.
+
+**Evidence scope:** Both demonstrations used device photo upload, not a fresh Google Photos import. One flashcard answer was inspected in depth in each session; the other cards were not independently evaluated. The original recordings are not published. Participant confirmation supports account ownership and audible playback, whereas these screenshots provide application results; they do not establish a direct database audit or prove independent execution of the UI by each participant.
