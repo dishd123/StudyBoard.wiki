@@ -147,3 +147,45 @@ The screenshots contains the data structure and before/after captures:
 - [`firestore.rules`](https://github.com/dishd123/StudyBoard/blob/main/firestore.rules)
 - [`firestore.indexes.json`](https://github.com/dishd123/StudyBoard/blob/main/firestore.indexes.json)
 - [`firebaseAdmin.js`](https://github.com/dishd123/StudyBoard/blob/main/backend/services/firebaseAdmin.js)
+
+## Verified Firestore CRUD evidence — November 29, 2026
+
+The existing setup and schema sections above describe StudyBoard’s Firestore Native database, user-scoped sessions, card and question subcollections, and backend authorization. The following results supplement the existing historical screenshots.
+
+### Create and read/query
+
+A university-account tester created an empty `Firestore CRUD Verification` session through StudyBoard. The matching Firestore document was subsequently inspected, showing the expected `CS651 Test` course, draft status, server creation timestamp, and zero cards. Its long title is truncated in the focused field-list screenshot; the full title was observed in the Console.
+
+![Created disposable draft](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/01-created-session.png)
+
+![Course-filtered session](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/02-course-filter.png)
+
+![Firestore draft fields before rename](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/05-firestore-before.png)
+
+`POST /api/sessions` creates the document with server timestamps. `GET /api/sessions?course=...` uses a Firestore course equality filter followed by `createdAt` descending; `GET /api/sessions/:sid` reads one session and its cards. The course filter and reopening were observed in the app. The source-code mapping is implementation evidence rather than a direct trace of the database query.
+
+### Update
+
+The session was renamed in the app; the same Firestore document displayed the updated title.
+
+![Renamed test session in StudyBoard](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/06-app-renamed.png)
+
+![Updated Firestore title field](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/07-firestore-title-after.png)
+
+`PATCH /api/sessions/:sid` updates supplied title/course fields and `updatedAt`. Separately, prior Console captures from a **different session** show a card’s `known` field before and after an app action:
+
+![Historical card known false](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/03-historical-card-before.png)
+
+![Historical card known true](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/04-historical-card-after.png)
+
+### Delete
+
+After the owner approved deletion of the empty test session, StudyBoard reported it deleted. The same Firestore path showed no document, and attempting to reopen the session in the app returned not found.
+
+![Application deletion status](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/08-app-deleted.png)
+
+![Firestore document absent](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/09-firestore-absent.png)
+
+![Deleted session cannot be reopened](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-database/10-app-not-found.png)
+
+`DELETE /api/sessions/:sid` delegates to the backend’s recursive deletion after ownership checks. This draft had zero cards and no generated materials: **deletion of populated card and question subcollections was not verified**. The implemented unknown-card and tutor-history queries were not exercised in this empty draft. Nine mocked session-route tests passed; those tests do not prove live Firestore behavior.

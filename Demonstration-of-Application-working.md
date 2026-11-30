@@ -367,3 +367,27 @@ The broader application workflow, including image import, recording, notes, flas
 The published repository also contains the [full set of nine team-member evidence screenshots](https://github.com/dishd123/StudyBoard/tree/main/docs/images/team-member-results/2026-11-29).
 
 These results support the CS651 Project 2 requirement to present separate application results from at least two team members. Final acceptance remains subject to instructor evaluation.
+
+## Google Photos import — Binary Search Trees
+
+On November 29, 2026, the university-account tester added a **synthetic, AI-generated handwriting-style** Binary Search Trees test image to Google Photos. It is a test asset, not a photograph of actual handwriting. The tester authorized the Google Photos Picker and confirmed selecting the newly added image; StudyBoard then reported a successful import.
+
+![Synthetic BST image open in Google Photos](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-photos/01-google-photos-viewer.png)
+
+*The newly added test image in the Google Photos viewer. The tester confirmed the upload.*
+
+![BST session before photo import](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-photos/02-before-import.png)
+
+*The new BST session before import.*
+
+![Successful Google Photos import](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-photos/03-import-success.png)
+
+![BST image and extracted steps](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-photos/04-bst-extracted.png)
+
+*StudyBoard displayed the imported image and extracted its four BST points accurately.*
+
+![Earlier CS101 session output](https://raw.githubusercontent.com/dishd123/StudyBoard/main/docs/images/final-compliance-2026-11-29/google-photos/05-earlier-cs101.png)
+
+*Earlier, separate CS101 session output: variables, if/else, loops, and homework. The BST result above is a different session and shows different source content.*
+
+The Picker selection was confirmed by the tester; a screenshot of the selection itself was not captured before the Picker closed. No recording, notes, or flashcards were generated for this BST session in this test. The original BST session remains available for the presentation.
