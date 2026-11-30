@@ -1,5 +1,7 @@
 # Demonstration of Application working
 
+**On this page:** [Core workflow](#sign-in-and-create-a-session) | [Huda's demonstration](#second-team-member-demonstration--huda-joad) | [Two-member results](#application-demonstration--two-team-members) | [Google Photos BST import](#google-photos-import--binary-search-trees) | [Browser results](#accessibility-and-browser-results) | [Google Database](https://github.com/dishd123/StudyBoard/wiki/Google-Database) | [Analytics and Logging](https://github.com/dishd123/StudyBoard/wiki/Analytics-Logging)
+
 StudyBoard's SocialNetwork X source is Google Photos, accessed through the
 Google Photos Picker API, an approved source for the course project. Users can
 also upload a photo from a phone or computer, which

@@ -1,5 +1,7 @@
 # Analytics & Logging
 
+**On this page:** [Analytics implementation](#1-analytics-implementation) | [Google Data Studio](#google-data-studio-dashboard) | [Cloud Logging](#2-google-cloud-logging) | [Limitations](#evidence-limitations) | [Report and resources](#4-report-and-supporting-resources) | [Application demonstration](https://github.com/dishd123/StudyBoard/wiki/Demonstration-of-Application-working)
+
 StudyBoard integrates **Google Analytics 4 (GA4), Google Data Studio, Google Cloud Logging, and Cloud Monitoring** to understand application usage, monitor backend operations, and diagnose issues.
 
 These services help us answer three questions:

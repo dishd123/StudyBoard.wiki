@@ -1,5 +1,7 @@
 # Description
 
+**On this page:** [Architecture](#architecture) | [Project history](#project-history) | [Major code areas](#major-code-areas) | [Team contributions](#team-contributions)
+
 ## Architecture
 
 ```mermaid

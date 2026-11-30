@@ -1,5 +1,7 @@
 # Google Database
 
+**On this page:** [Security and ownership](#security-and-ownership) | [Documents and fields](#documents-and-fields) | [Writes and queries](#writes-and-queries) | [Historical screenshots](#screenshots-data-structure-and-beforeafter-captures) | [Verified CRUD evidence](#verified-firestore-crud-evidence--november-29-2026) | [Application demonstration](https://github.com/dishd123/StudyBoard/wiki/Demonstration-of-Application-working)
+
 This page summarizes the implemented
 Firestore structure and operations. The database is the `(default)` database
 in Firestore Native mode, Standard edition.
