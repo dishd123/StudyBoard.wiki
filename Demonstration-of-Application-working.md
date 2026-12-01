@@ -7,8 +7,9 @@ Google Photos Picker API, an approved source for the course project. Users can
 also upload a photo from a phone or computer, which
 is the main path for friends and family.
 
-Cloud Vision is not used. Following the instructor's feedback of November 4,
-Gemini reads the handwriting directly.
+Gemini reads the board photo and processes the spoken recording. The Google
+ADK pipeline runs the notes agent followed by the flashcard agent. A separate
+tutor agent uses the current session’s saved notes.
 
 ## Sign in and create a session
 
@@ -115,18 +116,11 @@ See [Issue #86](https://github.com/dishd123/StudyBoard/issues/86) for the
 historical account-testing evidence. Huda's two accounts are not presented as
 two separate team members.
 
-## Required assignment evidence still to attach
+## Evidence limits
 
-The local screenshot set supplies many of the requested examples. Add the
-remaining evidence requested by the build guide before treating this page as
-final:
-
-- Any remaining feedback-test captures.
-- The before/after re-record/rebuild pair.
-- Any remaining accessibility evidence beyond the representative browser and keyboard checks summarized below.
-
-For readable screenshots, hide tokens, email addresses, unrelated photos,
-question text that identifies a tester, and other private material.
+The replacement-audio screenshot shows the result after replacement. A matching
+before-and-after capture of the same re-record and rebuild sequence is not
+available. The browser reports below cover representative accessibility checks.
 
 ## Processing and deployment evidence
 
@@ -152,6 +146,8 @@ the frontend diagnostics capture shows an error entry:
 ![Photos and Firestore server log](images/logs-photos-firestore.png)
 
 ![Frontend diagnostics log](images/logs-frontend.png)
+
+Implementation references: [Gemini photo processing](https://github.com/dishd123/StudyBoard/blob/main/backend/services/geminiPhotoService.js), [Gemini audio processing](https://github.com/dishd123/StudyBoard/blob/main/backend/services/geminiAudioService.js), [the ADK sequential pipeline](https://github.com/dishd123/StudyBoard/blob/main/backend/agents/studySetPipeline.js), and [the tutor agent](https://github.com/dishd123/StudyBoard/blob/main/backend/agents/tutorAgent.js).
 
 The supplied ADK and deployment captures are:
 
