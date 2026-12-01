@@ -19,8 +19,7 @@ All source code, HTML, images, and supporting files are in the
 The frontend and backend are separate packages. `backend/server.js` is the
 Express entry point. There are no `controllers/` or `models/` folders: routes
 call services, and `backend/services/sessionStore.js` owns Firestore reads and
-writes. The `docs/` directory and this wiki contain documentation. The video is
-submitted separately because video files are excluded from the repository.
+writes. The `docs/` directory and this wiki contain documentation. The [Presentation page](https://github.com/dishd123/StudyBoard/wiki/Presentation-%28pdf%29---YouTube-Video) lists the presentation materials.
 
 ## Main runtime flow
 
