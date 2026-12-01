@@ -87,5 +87,4 @@ contributions.
 
 ## Friends-and-family test week
 
-`[Add the final number of testers, number of complete runs, test dates, and a
-short summary of the feedback form. Do not estimate these values.]`
+The [demonstration and browser reports](https://github.com/dishd123/StudyBoard/wiki/Demonstration-of-Application-working) document the tested workflows and limitations. Those records do not establish a final friends-and-family participant count, completion count, or feedback summary.
