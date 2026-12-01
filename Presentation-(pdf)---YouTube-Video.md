@@ -2,7 +2,7 @@
 
 ## Presentation
 
-**Presentation PDF:** Pending publication.
+**Presentation PDF:** [Presentation.pdf](https://github.com/dishd123/StudyBoard/blob/main/docs/Presentation.pdf)
 
 ## Video
 
